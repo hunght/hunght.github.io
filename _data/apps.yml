@@ -1,0 +1,194 @@
+# One entry per app or game. Drives the home page grid and each detail page in apps/<slug>/.
+# primary: big store/download buttons. secondary: small links (source code, privacy, terms).
+
+- slug: easybaby
+  section: apps
+  name: EasyBaby+
+  icon: /assets/icons/easybaby.png
+  icon_fit: inset
+  category: Parenting
+  platforms: iOS · Android
+  summary: A calm baby tracker for feeding, sleep, diapers and E.A.S.Y. routines.
+  tagline: Track feeding, sleep, diapers and growth in one calm, private app.
+  description: >-
+    EasyBaby+ helps new parents keep track of the day without thinking about it.
+    Log a feed or a nap in a couple of taps, see patterns build up over the week,
+    and follow the E.A.S.Y. routine (Eat, Activity, Sleep, You time) as your baby grows.
+    Everything stays on your phone.
+  features:
+    - title: Quick logging
+      text: Breastfeeding, bottles, pumping, sleep and diapers, with timers built for one-handed use at 3 a.m.
+    - title: E.A.S.Y. routines
+      text: Age-appropriate schedules and gentle reminders that you can adjust to your baby.
+    - title: Growth & insights
+      text: Weight, height and head charts, plus daily and weekly summaries to share with your pediatrician.
+    - title: Private by design
+      text: Works fully offline. No ads, no tracking, no account.
+  primary:
+    - { kind: appstore, label: App Store, url: "https://apps.apple.com/app/easy-baby-tracker/id6755802501" }
+    - { kind: playstore, label: Google Play, url: "https://play.google.com/store/apps/details?id=com.hunght.BabyEase" }
+  secondary:
+    - { label: Website, url: "https://hunght.github.io/easybaby/" }
+    - { label: Privacy policy, url: "https://hunght.github.io/easy-baby-tracker-privacy/" }
+
+- slug: learnifytube
+  section: apps
+  name: LearnifyTube
+  icon: /assets/icons/learnifytube.png
+  icon_fit: inset
+  category: Learning
+  platforms: macOS · Windows · Linux · Android
+  summary: Save lectures and tutorials for offline study in your own learning library.
+  tagline: Turn online lectures and tutorials into an offline learning library.
+  description: >-
+    LearnifyTube saves the videos you actually want to learn from, so you can study
+    without a connection and without the distractions of a feed. Organize lessons into
+    collections and pick up where you left off.
+  features:
+    - title: Offline study
+      text: Download lectures and tutorials once, watch them anywhere.
+    - title: Learning library
+      text: Group videos into courses and topics instead of an endless watch history.
+    - title: Distraction-free
+      text: No recommendations, no autoplay rabbit holes. Just the lesson.
+    - title: Desktop and mobile
+      text: Apps for macOS, Windows, Linux and Android.
+  primary:
+    - { kind: download, label: Download, url: "https://github.com/learnifytube/LearnifyTube/releases/latest" }
+  secondary:
+    - { label: Source code on GitHub, url: "https://github.com/learnifytube/LearnifyTube", github: true }
+
+- slug: itracksy
+  section: apps
+  name: iTracksy
+  icon: /assets/icons/itracksy.png
+  icon_fit: inset
+  category: Productivity
+  platforms: macOS · Windows · Linux
+  summary: An open-source desktop time tracker with focus sessions and activity reports.
+  tagline: Automatic time tracking, focus sessions and reports for your desktop.
+  description: >-
+    iTracksy quietly records which apps and projects your time goes to, then turns it
+    into clear reports. Start a focus session when you need to get something done, and
+    keep tasks on simple project boards. Window titles and URLs stay on your computer.
+  features:
+    - title: Automatic tracking
+      text: See where your day went across apps and projects, without starting timers by hand.
+    - title: Focus sessions
+      text: Set your own session lengths and keep distractions in check.
+    - title: Reports
+      text: Daily and weekly activity breakdowns you can actually read.
+    - title: Project boards
+      text: Plan tasks next to the time you spend on them.
+  primary:
+    - { kind: download, label: Download for desktop, url: "/itracksy/" }
+  secondary:
+    - { label: Source code on GitHub, url: "https://github.com/itracksy/itracksy", github: true }
+    - { label: Privacy policy, url: "https://itracksy.github.io/itracksy/privacy.html" }
+    - { label: Terms, url: "https://itracksy.github.io/itracksy/terms.html" }
+
+- slug: buddybeep
+  section: apps
+  name: BuddyBeep
+  icon: /assets/icons/buddybeep.png
+  icon_fit: inset
+  category: Productivity
+  platforms: Chrome extension
+  summary: A browser assistant that summarizes web pages and YouTube videos.
+  tagline: Summaries of web pages and YouTube videos, right in your browser.
+  description: >-
+    BuddyBeep sits in your browser and gives you the short version. Summarize a long
+    article or a YouTube video before deciding whether it is worth your full attention.
+  features:
+    - title: Page summaries
+      text: Get the key points of an article in seconds.
+    - title: YouTube summaries
+      text: Skim a video's content before you press play.
+    - title: Always at hand
+      text: Works from the toolbar on any page.
+  primary:
+    - { kind: chrome, label: Chrome Web Store, url: "https://chromewebstore.google.com/detail/buddybeep-your-everyday-a/cbibgdcbkoikdkeahemkjkpacmgicaco" }
+  secondary: []
+
+- slug: van-canh
+  section: games
+  name: "Vãn Cảnh: Yên Tử Cloud Walk"
+  short_name: Vãn Cảnh
+  icon: /assets/icons/van-canh.png
+  icon_fit: full
+  category: Cozy exploration
+  platforms: iOS · Android
+  summary: A quiet 3D walk up Vietnam's Yên Tử mountain, with places to pause and breathe.
+  tagline: A calm 3D walk above a sea of clouds to the Bronze Pagoda of Yên Tử.
+  description: >-
+    Vãn Cảnh means "a leisurely sightseeing stroll". Guide a little wanderer up the last
+    old stone steps of Yên Tử, past the Hoa Yên lookout and the statue of King Trần Nhân Tông,
+    to the summit at 1,068 metres. No rush, no score, no failing.
+  features:
+    - title: Sit & breathe
+      text: Sit anywhere and follow a guided breathing halo for one minute, three, or as long as you like.
+    - title: Live time of day
+      text: Dawn, day, golden sunset and starry night follow your device clock.
+    - title: Heritage plaques
+      text: Short bilingual notes on the history of Yên Tử and its UNESCO listing.
+    - title: Fully offline
+      text: No ads and no data tracking.
+  primary:
+    - { kind: appstore, label: App Store, url: "https://apps.apple.com/app/id6841738614" }
+    - { kind: playstore, label: Google Play, url: "https://play.google.com/store/apps/details?id=com.hunght.vancanh" }
+  secondary:
+    - { label: Privacy policy, url: "/van-canh/privacy/" }
+
+- slug: worm-drift
+  section: games
+  name: "Worm Drift: Neon Space Arena"
+  short_name: Worm Drift
+  icon: /assets/icons/worm-drift.png
+  icon_fit: full
+  category: Arcade
+  platforms: iOS · Android
+  summary: Grow your worm, bite your rivals and own the neon arena in quick offline battles.
+  tagline: Grow your worm. Bite your rivals. Own the neon arena.
+  description: >-
+    Worm Drift is a 3D cosmic arena game built for touch screens. Collect motes to grow,
+    bite rival worms before they bite you, and use celestial powers to turn a fight.
+    Every match plays offline: no Wi-Fi, no sign-in, just drop in and play.
+  features:
+    - title: Free-for-all & team battle
+      text: Every worm for itself, or team up against a rival team.
+    - title: Celestial powers
+      text: Swallow moons, comets and planets once you are long enough, and grab magnet, shield and boost pickups.
+    - title: Cosmic skins
+      text: Unlock Nebula, Aurora, Cosmic Koi, Voidwalker and more with stardust.
+    - title: Fair and offline
+      text: No ads, no in-app purchases, no accounts. English and Simplified Chinese.
+  primary:
+    - { kind: appstore, label: App Store, url: "https://apps.apple.com/app/id6843281546" }
+    - { kind: playstore, label: Google Play, url: "https://play.google.com/store/apps/details?id=com.hunght.wormdrift" }
+  secondary:
+    - { label: Privacy policy, url: "/worm-drift/privacy/" }
+    - { label: Terms, url: "/worm-drift/terms/" }
+
+- slug: mage-knight
+  section: games
+  name: Mage Knight
+  icon: /assets/icons/mage-knight.svg
+  icon_fit: full
+  category: Action roguelike
+  platforms: In development
+  status: Coming soon
+  summary: A top-down action roguelike about combining spells and surviving waves of enemies.
+  tagline: Combine elemental magic, survive ten waves, and defeat five bosses.
+  description: >-
+    Mage Knight is a solo top-down action roguelike. Choose Ember, Storm, Gravity, Ice,
+    Blood, Plant or Earth for your base magic, dash, secondary skill and ultimate, then
+    build a relic combination strong enough to survive escalating waves.
+  features:
+    - title: Mix your magic
+      text: Seven elements across four ability slots, chosen independently.
+    - title: Waves and bosses
+      text: Ten escalating waves and five bosses per run.
+    - title: Play your way
+      text: Keyboard and mouse, touch, or a gamepad with twin-stick combat.
+  primary: []
+  secondary: []
