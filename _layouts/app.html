@@ -25,7 +25,7 @@ layout: base
     </li>
     {% endfor %}
   </ul>
-  {% if app.repo %}<p class="fine">Versions update from the latest GitHub release when this page loads.</p>{% endif %}
+  {% if app.repo %}<p class="fine">File links update to the newest matching GitHub release when this page loads.</p>{% endif %}
   {% else %}
   <p>Not available yet. {{ app.short_name | default: app.name }} is still in development.</p>
   {% endif %}

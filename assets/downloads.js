@@ -24,7 +24,9 @@
   });
 
   const cache = {};
-  const releases = (repo) => cache[repo] ??= fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`, {
+  // 100, not 30: mobile tags (mobile-v*) and desktop tags share one repo, so a short page
+  // can hide the newest desktop installer behind newer Android releases.
+  const releases = (repo) => cache[repo] ??= fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {
     headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(6000),
   }).then((r) => (r.ok ? r.json() : [])).then((list) => (Array.isArray(list) ? list : [])
     .filter((r) => !r.draft && !r.prerelease && r.published_at && Array.isArray(r.assets))
@@ -45,7 +47,8 @@
         if (!asset) continue;
         a.href = asset.browser_download_url;
         const v = a.querySelector('[data-version]');
-        if (v) v.textContent = r.tag_name;
+        // LearnifyTube Android tags are mobile-v1.2.3; show the same v1.2.3 style as desktop.
+        if (v) v.textContent = r.tag_name.replace(/^mobile-/, '');
         return;
       }
     });

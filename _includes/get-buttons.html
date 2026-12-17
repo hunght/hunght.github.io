@@ -1,11 +1,12 @@
 {% comment %}
   The quick download buttons for one app (card and detail hero).
-  Store platforms (ios, android, chrome): one store button each.
+  Phone, tablet, and browser downloads (ios, android, chrome): one button each, store or file.
   Desktop platforms (mac, windows, linux): one button that downloads/js picks the visitor's system,
   using each platform's first download; otherwise it opens the app page's download section.
+  data-repo on this group lets downloads.js refresh every file link, including that desktop button.
 {% endcomment %}{% assign app = include.app %}{% assign size = include.size %}
 {% comment %}A loop, not where_exp with "or": GitHub Pages' Jekyll 3 cannot parse that.{% endcomment %}{% assign has_desktop = false %}{% for p in app.platforms %}{% if p.os == 'mac' or p.os == 'windows' or p.os == 'linux' %}{% assign has_desktop = true %}{% endif %}{% endfor %}
-<div class="get">
+<div class="get"{% if app.repo %} data-repo="{{ app.repo }}"{% endif %}>
 {% for p in app.platforms %}{% unless p.os == 'mac' or p.os == 'windows' or p.os == 'linux' %}{% for d in p.downloads %}{% include store-button.html d=d size=size %}{% endfor %}{% endunless %}{% endfor %}
-{% if has_desktop %}<a class="btn{% if size == 'sm' %} btn-sm{% endif %}" href="/apps/{{ app.slug }}/#download" data-auto-download{% if app.repo %} data-repo="{{ app.repo }}"{% endif %}{% for p in app.platforms %}{% if p.os == 'mac' or p.os == 'windows' or p.os == 'linux' %}{% assign d = p.downloads | first %} data-{{ p.os }}-url="{{ d.url }}" data-{{ p.os }}-pattern="{{ d.pattern | escape }}"{% endif %}{% endfor %}>{% include icon-download.svg %}<span data-label>See platforms</span></a>{% endif %}
+{% if has_desktop %}<a class="btn{% if size == 'sm' %} btn-sm{% endif %}" href="/apps/{{ app.slug }}/#download" data-auto-download{% for p in app.platforms %}{% if p.os == 'mac' or p.os == 'windows' or p.os == 'linux' %}{% assign d = p.downloads | first %} data-{{ p.os }}-url="{{ d.url }}" data-{{ p.os }}-pattern="{{ d.pattern | escape }}"{% endif %}{% endfor %}>{% include icon-download.svg %}<span data-label>See platforms</span></a>{% endif %}
 </div>

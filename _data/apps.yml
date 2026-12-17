@@ -5,12 +5,13 @@
 #   icon_fit     inset (transparent icon, padded on white) | full (icon fills its square).
 #   platform_line one-line summary shown under the name, e.g. "iOS · Android". Must match the platforms list below.
 #   status       optional label shown in place of download buttons, e.g. "Coming soon".
-#   repo         owner/name on GitHub. Set it for desktop apps: pages then fetch the newest release
-#                and swap in the newest file matching each download's `pattern`.
+#   repo         owner/name on GitHub. Pages fetch recent releases and swap in the newest file
+#                matching each download's `pattern` (desktop installers and direct APKs).
 #   platforms:   every platform the app runs on, one entry each. Leave empty ([]) if nothing is out yet.
 #     name       shown on the detail page ("iPhone & iPad", "macOS").
-#     os         ios | android | chrome | mac | windows | linux. Cards show store buttons for ios/android/chrome,
-#                and one "Download for <your system>" button for mac/windows/linux, using the FIRST download.
+#     os         ios | android | chrome | mac | windows | linux. Cards show every ios/android/chrome
+#                download, plus one "Download for <your system>" button for mac/windows/linux,
+#                using the FIRST download of each desktop platform.
 #     downloads  each is either a store listing (kind: appstore | playstore | chrome, url)
 #                or an installer file (kind: file, label, version, url, pattern). For files, `url` and
 #                `version` are a known-good fallback; `pattern` matches the file name in newer releases.
@@ -58,7 +59,7 @@
   icon: /assets/icons/learnifytube.png
   icon_fit: inset
   category: Learning
-  platform_line: macOS · Windows · Linux
+  platform_line: macOS · Windows · Linux · Android
   summary: Save lectures and tutorials for offline study in your own learning library.
   tagline: Turn online lectures and tutorials into an offline learning library.
   description: >-
@@ -73,7 +74,7 @@
     - title: Distraction-free
       text: No recommendations, no autoplay rabbit holes. Just the lesson.
     - title: Desktop and mobile
-      text: Apps for macOS, Windows, Linux and Android.
+      text: Apps for macOS, Windows, Linux, and Android. Phones and Android TV use the same app.
   repo: learnifytube/LearnifyTube
   platforms:
     - name: macOS
@@ -89,6 +90,10 @@
       downloads:
         - { kind: file, label: "Debian / Ubuntu (.deb)", version: v1.0.95, url: "https://github.com/learnifytube/LearnifyTube/releases/download/v1.0.95/learnifytube-electron_1.0.95_amd64.deb", pattern: '^learnifytube-electron_\d[\d.]*_amd64\.deb$' }
         - { kind: file, label: "Fedora / RPM (.rpm)", version: v1.0.95, url: "https://github.com/learnifytube/LearnifyTube/releases/download/v1.0.95/learnifytube-electron-1.0.95-1.x86_64.rpm", pattern: '^learnifytube-electron-\d[\d.]*-\d+\.x86_64\.rpm$' }
+    - name: Android & Android TV
+      os: android
+      downloads:
+        - { kind: file, label: "Android & TV (.apk)", version: v1.0.52, url: "https://github.com/learnifytube/LearnifyTube/releases/download/mobile-v1.0.52/learnify-mobile-v1.0.52-vc52.apk", pattern: '^learnify-mobile-v\d[\d.]*-vc\d+\.apk$' }
   secondary:
     - { label: Source code on GitHub, url: "https://github.com/learnifytube/LearnifyTube", github: true }
 
