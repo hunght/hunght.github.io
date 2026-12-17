@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,5 +31,6 @@
   <span>© {{ site.time | date: "%Y" }} Hung Hoang. Independent apps &amp; games.</span>
   <a href="/feed.xml">RSS</a>
 </div></footer>
+<script src="/assets/downloads.js" defer></script>
 </body>
 </html>

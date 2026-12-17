@@ -1,0 +1,11 @@
+{% comment %}
+  The quick download buttons for one app (card and detail hero).
+  Store platforms (ios, android, chrome): one store button each.
+  Desktop platforms (mac, windows, linux): one button that downloads/js picks the visitor's system,
+  using each platform's first download; otherwise it opens the app page's download section.
+{% endcomment %}{% assign app = include.app %}{% assign size = include.size %}
+{% assign desktop = app.platforms | where_exp: "p", "p.os == 'mac' or p.os == 'windows' or p.os == 'linux'" %}
+<div class="get">
+{% for p in app.platforms %}{% unless p.os == 'mac' or p.os == 'windows' or p.os == 'linux' %}{% for d in p.downloads %}{% include store-button.html d=d size=size %}{% endfor %}{% endunless %}{% endfor %}
+{% if desktop.size > 0 %}<a class="btn{% if size == 'sm' %} btn-sm{% endif %}" href="/apps/{{ app.slug }}/#download" data-auto-download{% if app.repo %} data-repo="{{ app.repo }}"{% endif %}{% for p in desktop %}{% assign d = p.downloads | first %} data-{{ p.os }}-url="{{ d.url }}" data-{{ p.os }}-pattern="{{ d.pattern | escape }}"{% endfor %}>{% include icon-download.svg %}<span data-label>See platforms</span></a>{% endif %}
+</div>
