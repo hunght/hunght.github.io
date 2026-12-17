@@ -1,5 +1,20 @@
-# One entry per app or game. Drives the home page grid and each detail page in apps/<slug>/.
-# primary: big store/download buttons. secondary: small links (source code, privacy, terms).
+# One entry per app or game. Drives the home page cards and each detail page (apps/<slug>/index.html).
+#
+# Fields
+#   section      apps | games: which home page section the card sits in.
+#   icon_fit     inset (transparent icon, padded on white) | full (icon fills its square).
+#   platform_line one-line summary shown under the name, e.g. "iOS · Android". Must match the platforms list below.
+#   status       optional label shown in place of download buttons, e.g. "Coming soon".
+#   repo         owner/name on GitHub. Set it for desktop apps: pages then fetch the newest release
+#                and swap in the newest file matching each download's `pattern`.
+#   platforms:   every platform the app runs on, one entry each. Leave empty ([]) if nothing is out yet.
+#     name       shown on the detail page ("iPhone & iPad", "macOS").
+#     os         ios | android | chrome | mac | windows | linux. Cards show store buttons for ios/android/chrome,
+#                and one "Download for <your system>" button for mac/windows/linux, using the FIRST download.
+#     downloads  each is either a store listing (kind: appstore | playstore | chrome, url)
+#                or an installer file (kind: file, label, version, url, pattern). For files, `url` and
+#                `version` are a known-good fallback; `pattern` matches the file name in newer releases.
+#   secondary    small links at the bottom of the detail page (source code, privacy, terms). Never on the home page.
 
 - slug: easybaby
   section: apps
@@ -7,7 +22,7 @@
   icon: /assets/icons/easybaby.png
   icon_fit: inset
   category: Parenting
-  platforms: iOS · Android
+  platform_line: iOS · Android
   summary: A calm baby tracker for feeding, sleep, diapers and E.A.S.Y. routines.
   tagline: Track feeding, sleep, diapers and growth in one calm, private app.
   description: >-
@@ -24,9 +39,15 @@
       text: Weight, height and head charts, plus daily and weekly summaries to share with your pediatrician.
     - title: Private by design
       text: Works fully offline. No ads, no tracking, no account.
-  primary:
-    - { kind: appstore, label: App Store, url: "https://apps.apple.com/app/easy-baby-tracker/id6755802501" }
-    - { kind: playstore, label: Google Play, url: "https://play.google.com/store/apps/details?id=com.hunght.BabyEase" }
+  platforms:
+    - name: iPhone & iPad
+      os: ios
+      downloads:
+        - { kind: appstore, url: "https://apps.apple.com/app/easy-baby-tracker/id6755802501" }
+    - name: Android
+      os: android
+      downloads:
+        - { kind: playstore, url: "https://play.google.com/store/apps/details?id=com.hunght.BabyEase" }
   secondary:
     - { label: Website, url: "https://hunght.github.io/easybaby/" }
     - { label: Privacy policy, url: "https://hunght.github.io/easy-baby-tracker-privacy/" }
@@ -37,7 +58,7 @@
   icon: /assets/icons/learnifytube.png
   icon_fit: inset
   category: Learning
-  platforms: macOS · Windows · Linux · Android
+  platform_line: macOS · Windows · Linux
   summary: Save lectures and tutorials for offline study in your own learning library.
   tagline: Turn online lectures and tutorials into an offline learning library.
   description: >-
@@ -53,8 +74,21 @@
       text: No recommendations, no autoplay rabbit holes. Just the lesson.
     - title: Desktop and mobile
       text: Apps for macOS, Windows, Linux and Android.
-  primary:
-    - { kind: download, label: Download, url: "https://github.com/learnifytube/LearnifyTube/releases/latest" }
+  repo: learnifytube/LearnifyTube
+  platforms:
+    - name: macOS
+      os: mac
+      downloads:
+        - { kind: file, label: "Apple Silicon (.dmg)", version: v1.0.95, url: "https://github.com/learnifytube/LearnifyTube/releases/download/v1.0.95/LearnifyTube-1.0.95-arm64.dmg", pattern: '^LearnifyTube-\d[\d.]*-arm64\.dmg$' }
+    - name: Windows
+      os: windows
+      downloads:
+        - { kind: file, label: "Installer (.exe)", version: v1.0.95, url: "https://github.com/learnifytube/LearnifyTube/releases/download/v1.0.95/LearnifyTube-1.0.95.Setup.exe", pattern: '^LearnifyTube-\d[\d.]*\.Setup\.exe$' }
+    - name: Linux
+      os: linux
+      downloads:
+        - { kind: file, label: "Debian / Ubuntu (.deb)", version: v1.0.95, url: "https://github.com/learnifytube/LearnifyTube/releases/download/v1.0.95/learnifytube-electron_1.0.95_amd64.deb", pattern: '^learnifytube-electron_\d[\d.]*_amd64\.deb$' }
+        - { kind: file, label: "Fedora / RPM (.rpm)", version: v1.0.95, url: "https://github.com/learnifytube/LearnifyTube/releases/download/v1.0.95/learnifytube-electron-1.0.95-1.x86_64.rpm", pattern: '^learnifytube-electron-\d[\d.]*-\d+\.x86_64\.rpm$' }
   secondary:
     - { label: Source code on GitHub, url: "https://github.com/learnifytube/LearnifyTube", github: true }
 
@@ -64,7 +98,7 @@
   icon: /assets/icons/itracksy.png
   icon_fit: inset
   category: Productivity
-  platforms: macOS · Windows · Linux
+  platform_line: macOS · Windows · Linux
   summary: An open-source desktop time tracker with focus sessions and activity reports.
   tagline: Automatic time tracking, focus sessions and reports for your desktop.
   description: >-
@@ -80,8 +114,23 @@
       text: Daily and weekly activity breakdowns you can actually read.
     - title: Project boards
       text: Plan tasks next to the time you spend on them.
-  primary:
-    - { kind: download, label: Download for desktop, url: "/itracksy/" }
+  repo: itracksy/itracksy
+  platforms:
+    - name: macOS
+      os: mac
+      downloads:
+        - { kind: file, label: "Apple Silicon (.dmg)", version: v1.0.294, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.294/itracksy-1.0.294-arm64.dmg", pattern: '^itracksy-\d[\d.]*-arm64\.dmg$' }
+        - { kind: file, label: "Intel Mac (.dmg)", version: v1.0.294, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.294/itracksy-1.0.294-x64.dmg", pattern: '^itracksy-\d[\d.]*-x64\.dmg$' }
+    - name: Windows
+      os: windows
+      downloads:
+        - { kind: file, label: "Installer (.exe)", version: v1.0.294, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.294/itracksy-1.0.294.Setup.exe", pattern: '^itracksy-\d[\d.]*\.Setup\.exe$' }
+    - name: Linux
+      os: linux
+      downloads:
+        - { kind: file, label: "Debian / Ubuntu (.deb)", version: v1.0.294, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.294/itracksy_1.0.294_amd64.deb", pattern: '^itracksy_\d[\d.]*_amd64\.deb$' }
+        - { kind: file, label: "Fedora / RPM (.rpm)", version: v1.0.292, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.292/itracksy-1.0.292-1.x86_64.rpm", pattern: '^itracksy-\d[\d.]*-\d+\.x86_64\.rpm$' }
+        - { kind: file, label: "Linux x64 archive (.zip)", version: v1.0.294, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.294/itracksy-linux-x64-1.0.294.zip", pattern: '^itracksy-linux-x64-\d[\d.]*\.zip$' }
   secondary:
     - { label: Source code on GitHub, url: "https://github.com/itracksy/itracksy", github: true }
     - { label: Privacy policy, url: "https://itracksy.github.io/itracksy/privacy.html" }
@@ -93,7 +142,7 @@
   icon: /assets/icons/buddybeep.png
   icon_fit: inset
   category: Productivity
-  platforms: Chrome extension
+  platform_line: Chrome extension
   summary: A browser assistant that summarizes web pages and YouTube videos.
   tagline: Summaries of web pages and YouTube videos, right in your browser.
   description: >-
@@ -106,8 +155,11 @@
       text: Skim a video's content before you press play.
     - title: Always at hand
       text: Works from the toolbar on any page.
-  primary:
-    - { kind: chrome, label: Chrome Web Store, url: "https://chromewebstore.google.com/detail/buddybeep-your-everyday-a/cbibgdcbkoikdkeahemkjkpacmgicaco" }
+  platforms:
+    - name: Chrome
+      os: chrome
+      downloads:
+        - { kind: chrome, url: "https://chromewebstore.google.com/detail/buddybeep-your-everyday-a/cbibgdcbkoikdkeahemkjkpacmgicaco" }
   secondary: []
 
 - slug: van-canh
@@ -117,7 +169,7 @@
   icon: /assets/icons/van-canh.png
   icon_fit: full
   category: Cozy exploration
-  platforms: iOS · Android
+  platform_line: iOS · Android
   summary: A quiet 3D walk up Vietnam's Yên Tử mountain, with places to pause and breathe.
   tagline: A calm 3D walk above a sea of clouds to the Bronze Pagoda of Yên Tử.
   description: >-
@@ -133,9 +185,15 @@
       text: Short bilingual notes on the history of Yên Tử and its UNESCO listing.
     - title: Fully offline
       text: No ads and no data tracking.
-  primary:
-    - { kind: appstore, label: App Store, url: "https://apps.apple.com/app/id6841738614" }
-    - { kind: playstore, label: Google Play, url: "https://play.google.com/store/apps/details?id=com.hunght.vancanh" }
+  platforms:
+    - name: iPhone & iPad
+      os: ios
+      downloads:
+        - { kind: appstore, url: "https://apps.apple.com/app/id6841738614" }
+    - name: Android
+      os: android
+      downloads:
+        - { kind: playstore, url: "https://play.google.com/store/apps/details?id=com.hunght.vancanh" }
   secondary:
     - { label: Privacy policy, url: "/van-canh/privacy/" }
 
@@ -146,7 +204,7 @@
   icon: /assets/icons/worm-drift.png
   icon_fit: full
   category: Arcade
-  platforms: iOS · Android
+  platform_line: iOS · Android
   summary: Grow your worm, bite your rivals and own the neon arena in quick offline battles.
   tagline: Grow your worm. Bite your rivals. Own the neon arena.
   description: >-
@@ -162,9 +220,15 @@
       text: Unlock Nebula, Aurora, Cosmic Koi, Voidwalker and more with stardust.
     - title: Fair and offline
       text: No ads, no in-app purchases, no accounts. English and Simplified Chinese.
-  primary:
-    - { kind: appstore, label: App Store, url: "https://apps.apple.com/app/id6843281546" }
-    - { kind: playstore, label: Google Play, url: "https://play.google.com/store/apps/details?id=com.hunght.wormdrift" }
+  platforms:
+    - name: iPhone & iPad
+      os: ios
+      downloads:
+        - { kind: appstore, url: "https://apps.apple.com/app/id6843281546" }
+    - name: Android
+      os: android
+      downloads:
+        - { kind: playstore, url: "https://play.google.com/store/apps/details?id=com.hunght.wormdrift" }
   secondary:
     - { label: Privacy policy, url: "/worm-drift/privacy/" }
     - { label: Terms, url: "/worm-drift/terms/" }
@@ -175,7 +239,7 @@
   icon: /assets/icons/mage-knight.svg
   icon_fit: full
   category: Action roguelike
-  platforms: In development
+  platform_line: In development
   status: Coming soon
   summary: A top-down action roguelike about combining spells and surviving waves of enemies.
   tagline: Combine elemental magic, survive ten waves, and defeat five bosses.
@@ -190,5 +254,5 @@
       text: Ten escalating waves and five bosses per run.
     - title: Play your way
       text: Keyboard and mouse, touch, or a gamepad with twin-stick combat.
-  primary: []
+  platforms: []
   secondary: []
