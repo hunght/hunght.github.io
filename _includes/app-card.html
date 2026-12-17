@@ -1,0 +1,11 @@
+<article class="card" id="{{ include.app.slug }}">
+  <div class="card-top">
+    <div class="app-icon {{ include.app.icon_fit }}"><img src="{{ include.app.icon }}" alt="" width="64" height="64" loading="lazy"></div>
+    <div>
+      <h3><a href="/apps/{{ include.app.slug }}/">{{ include.app.short_name | default: include.app.name }}</a></h3>
+      <p class="meta">{{ include.app.category }} · {{ include.app.platforms }}</p>
+    </div>
+  </div>
+  <p class="summary">{{ include.app.summary }}</p>
+  <div class="card-foot">{% if include.app.status %}<span class="badge">{{ include.app.status }}</span>{% else %}<span>Learn more</span>{% endif %}<span class="arrow" aria-hidden="true">→</span></div>
+</article>

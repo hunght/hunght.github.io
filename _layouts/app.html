@@ -1,0 +1,37 @@
+---
+layout: base
+---
+{% assign app = site.data.apps | where: "slug", page.app | first %}
+<a class="crumb" href="/#{{ app.section }}"><span aria-hidden="true">←</span> All {% if app.section == "games" %}games{% else %}apps{% endif %}</a>
+
+<section class="app-hero">
+  <div class="app-icon {{ app.icon_fit }}"><img src="{{ app.icon }}" alt="{{ app.name }} app icon" width="144" height="144"></div>
+  <div>
+    <h1>{{ app.name }}</h1>
+    <p class="tagline">{{ app.tagline }}</p>
+    <p class="meta">{{ app.category }} · {{ app.platforms }}{% if app.status %} · <span class="badge">{{ app.status }}</span>{% endif %}</p>
+    {% if app.primary.size > 0 %}
+    <div class="actions">
+      {% for l in app.primary %}
+      <a class="btn" href="{{ l.url }}">
+        {% case l.kind %}{% when "appstore" %}{% include icon-apple.svg %}<span><small>Download on the</small>App Store</span>{% when "playstore" %}{% include icon-play.svg %}<span><small>Get it on</small>Google Play</span>{% when "chrome" %}{% include icon-chrome.svg %}<span><small>Available in the</small>Chrome Web Store</span>{% else %}{% include icon-download.svg %}<span>{{ l.label }}</span>{% endcase %}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="about-title">
+  <h2 id="about-title">About {{ app.short_name | default: app.name }}</h2>
+  <p>{{ app.description }}</p>
+  <ul class="features">
+    {% for f in app.features %}<li><h3>{{ f.title }}</h3><p>{{ f.text }}</p></li>{% endfor %}
+  </ul>
+</section>
+
+{% if app.secondary.size > 0 %}
+<nav class="more" aria-label="More about {{ app.short_name | default: app.name }}">
+  {% for l in app.secondary %}<a href="{{ l.url }}">{% if l.github %}<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>{% endif %}{{ l.label }}</a>{% endfor %}
+</nav>
+{% endif %}
