@@ -9,17 +9,26 @@ layout: base
   <div>
     <h1>{{ app.name }}</h1>
     <p class="tagline">{{ app.tagline }}</p>
-    <p class="meta">{{ app.category }} · {{ app.platforms }}{% if app.status %} · <span class="badge">{{ app.status }}</span>{% endif %}</p>
-    {% if app.primary.size > 0 %}
-    <div class="actions">
-      {% for l in app.primary %}
-      <a class="btn" href="{{ l.url }}">
-        {% case l.kind %}{% when "appstore" %}{% include icon-apple.svg %}<span><small>Download on the</small>App Store</span>{% when "playstore" %}{% include icon-play.svg %}<span><small>Get it on</small>Google Play</span>{% when "chrome" %}{% include icon-chrome.svg %}<span><small>Available in the</small>Chrome Web Store</span>{% else %}{% include icon-download.svg %}<span>{{ l.label }}</span>{% endcase %}
-      </a>
-      {% endfor %}
-    </div>
-    {% endif %}
+    <p class="meta">{{ app.category }} · {{ app.platform_line }}{% if app.status %} · <span class="badge">{{ app.status }}</span>{% endif %}</p>
+    {% if app.platforms.size > 0 %}{% include get-buttons.html app=app size="lg" %}{% endif %}
   </div>
+</section>
+
+<section class="panel" id="download" aria-labelledby="download-title"{% if app.repo %} data-repo="{{ app.repo }}"{% endif %}>
+  <h2 id="download-title">Download</h2>
+  {% if app.platforms.size > 0 %}
+  <ul class="platforms">
+    {% for p in app.platforms %}
+    <li data-platform="{{ p.os }}">
+      <div class="platform-name">{{ p.name }}<span class="yours">Your device</span></div>
+      <div class="get">{% for d in p.downloads %}{% include store-button.html d=d size="lg" %}{% endfor %}</div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if app.repo %}<p class="fine">Versions update from the latest GitHub release when this page loads.</p>{% endif %}
+  {% else %}
+  <p>Not available yet. {{ app.short_name | default: app.name }} is still in development.</p>
+  {% endif %}
 </section>
 
 <section class="panel" aria-labelledby="about-title">
