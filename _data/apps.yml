@@ -167,6 +167,132 @@
         - { kind: chrome, url: "https://chromewebstore.google.com/detail/buddybeep-your-everyday-a/cbibgdcbkoikdkeahemkjkpacmgicaco" }
   secondary: []
 
+- slug: bench-and-brass
+  section: games
+  name: Bench & Brass
+  icon: /assets/icons/bench-and-brass.png
+  icon_fit: full
+  category: Cozy repair
+  platform_line: Android
+  summary: Fix a keepsake one screw at a time in a quiet repair shop.
+  tagline: Fix a keepsake one screw at a time in a quiet repair shop.
+  description: Turn the screws with your fingertip and lift off the cover. Scrub away the grime and fit the parts back together without a timer.
+  features: []
+  platforms:
+  - name: Android
+    os: android
+    downloads:
+    - kind: playstore
+      url: https://play.google.com/store/apps/details?id=com.hunght.benchandbrass
+  secondary:
+  - label: Privacy policy
+    url: /bench-and-brass/privacy/
+
+- slug: lost-property-desk
+  section: games
+  name: Lost Property Desk
+  icon: /assets/icons/lost-property-desk.png
+  icon_fit: full
+  category: Mystery
+  platform_line: Android
+  summary: A phone turns up on the night shift. Can you find its owner?
+  tagline: A phone turns up on the night shift. Can you find its owner?
+  description: Work out the code, read the messages and decide where to send the phone. Piece together one story at the Harbor Line desk, offline and at your own pace.
+  features: []
+  platforms:
+  - name: Android
+    os: android
+    downloads:
+    - kind: playstore
+      url: https://play.google.com/store/apps/details?id=com.hunght.lostpropertydesk
+  secondary:
+  - label: Privacy policy
+    url: /lost-property-desk/privacy/
+
+- slug: tidebreak
+  section: games
+  name: 'Tidebreak: Seawall Defense'
+  icon: /assets/icons/tidebreak.png
+  icon_fit: full
+  category: Tower defense
+  platform_line: Android
+  summary: Build seawalls that steer the tide away from a tiny village.
+  tagline: Build seawalls that steer the tide away from a tiny village.
+  description: Lay blocks to guide the water past the houses and into the drain. A narrow channel spins the waterwheel faster, but the rising water can spill over your walls.
+  features: []
+  platforms:
+  - name: Android
+    os: android
+    downloads:
+    - kind: playstore
+      url: https://play.google.com/store/apps/details?id=com.hunght.tidebreak
+  secondary:
+  - label: Privacy policy
+    url: /tidebreak/privacy/
+
+- slug: subway-solitaire
+  section: games
+  name: Subway Solitaire
+  icon: /assets/icons/subway-solitaire.png
+  icon_fit: full
+  category: Card game
+  platform_line: Android
+  summary: Fill a train with commuters and set off a chain of bonuses.
+  tagline: Fill a train with commuters and set off a chain of bonuses.
+  description: Pick a commuter one number above or below the last card. Your four helpers act from left to right when the train leaves. Their order shapes the score.
+  features: []
+  platforms:
+  - name: Android
+    os: android
+    downloads:
+    - kind: playstore
+      url: https://play.google.com/store/apps/details?id=com.hunght.subwaysolitaire
+  secondary:
+  - label: Privacy policy
+    url: /subway-solitaire/privacy/
+
+- slug: busline
+  section: games
+  name: 'Busline: City Streets'
+  icon: /assets/icons/busline.png
+  icon_fit: full
+  category: Route planning
+  platform_line: Android
+  summary: Draw bus routes across a city where every street has a limit.
+  tagline: Draw bus routes across a city where every street has a limit.
+  description: Drag a route onto a side street to ease a jam before a stop overflows. Watch the weekly forecast and plan around a lane lost to rush hour.
+  features: []
+  platforms:
+  - name: Android
+    os: android
+    downloads:
+    - kind: playstore
+      url: https://play.google.com/store/apps/details?id=com.hunght.busline
+  secondary:
+  - label: Privacy policy
+    url: /busline/privacy/
+
+- slug: three-moves-left
+  section: games
+  name: Three Moves Left
+  icon: /assets/icons/three-moves-left.png
+  icon_fit: full
+  category: Turn-based tactics
+  platform_line: Android
+  summary: Three heroes get one move each. Every enemy shows its next attack.
+  tagline: Three heroes get one move each. Every enemy shows its next attack.
+  description: Hold a move to see how the whole turn will play out before you commit. Try a one-turn challenge on a tiny board where every outcome is predictable.
+  features: []
+  platforms:
+  - name: Android
+    os: android
+    downloads:
+    - kind: playstore
+      url: https://play.google.com/store/apps/details?id=com.hunght.threemovesleft
+  secondary:
+  - label: Privacy policy
+    url: /three-moves-left/privacy/
+
 - slug: van-canh
   section: games
   name: "Vãn Cảnh: Yên Tử Cloud Walk"
