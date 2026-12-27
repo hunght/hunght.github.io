@@ -167,18 +167,44 @@
         - { kind: chrome, url: "https://chromewebstore.google.com/detail/buddybeep-your-everyday-a/cbibgdcbkoikdkeahemkjkpacmgicaco" }
   secondary: []
 
+- slug: listling
+  section: apps
+  name: Listling
+  icon: /assets/icons/listling.png
+  icon_fit: full
+  category: Productivity
+  platform_line: Android
+  summary: Simple daily to-do lists with My Day, reminders and repeats. Works offline.
+  tagline: A to-do app that opens on today and gets out of the way.
+  description: Write a task, tick it off, and organize lists for home, work and errands with My Day, reminders, and repeats. Bring existing lists by pasting text or importing a CSV or JSON file. Everything stays on your device, offline, with no account and no ads.
+  features: []
+  platforms:
+  - name: Android
+    os: android
+    downloads:
+    - kind: playstore
+      url: https://play.google.com/store/apps/details?id=com.hunght.listling
+  secondary:
+  - label: Privacy policy
+    url: /listling/privacy/
+
 - slug: bench-and-brass
   section: games
   name: Bench & Brass
   icon: /assets/icons/bench-and-brass.png
   icon_fit: full
   category: Cozy repair
-  platform_line: Android
+  platform_line: iOS · Android
   summary: Fix a keepsake one screw at a time in a quiet repair shop.
   tagline: Fix a keepsake one screw at a time in a quiet repair shop.
   description: Turn the screws with your fingertip and lift off the cover. Scrub away the grime and fit the parts back together without a timer.
   features: []
   platforms:
+  - name: iPhone & iPad
+    os: ios
+    downloads:
+    - kind: appstore
+      url: https://apps.apple.com/us/app/bench-brass/id6851941086
   - name: Android
     os: android
     downloads:
@@ -194,12 +220,17 @@
   icon: /assets/icons/lost-property-desk.png
   icon_fit: full
   category: Mystery
-  platform_line: Android
+  platform_line: iOS · Android
   summary: A phone turns up on the night shift. Can you find its owner?
   tagline: A phone turns up on the night shift. Can you find its owner?
   description: Work out the code, read the messages and decide where to send the phone. Piece together one story at the Harbor Line desk, offline and at your own pace.
   features: []
   platforms:
+  - name: iPhone & iPad
+    os: ios
+    downloads:
+    - kind: appstore
+      url: https://apps.apple.com/us/app/lost-property-desk/id6851955050
   - name: Android
     os: android
     downloads:
@@ -257,12 +288,17 @@
   icon: /assets/icons/busline.png
   icon_fit: full
   category: Route planning
-  platform_line: Android
+  platform_line: iOS · Android
   summary: Draw bus routes across a city where every street has a limit.
   tagline: Draw bus routes across a city where every street has a limit.
   description: Drag a route onto a side street to ease a jam before a stop overflows. Watch the weekly forecast and plan around a lane lost to rush hour.
   features: []
   platforms:
+  - name: iPhone & iPad
+    os: ios
+    downloads:
+    - kind: appstore
+      url: https://apps.apple.com/us/app/busline-city-streets/id6851940468
   - name: Android
     os: android
     downloads:
@@ -278,12 +314,17 @@
   icon: /assets/icons/three-moves-left.png
   icon_fit: full
   category: Turn-based tactics
-  platform_line: Android
+  platform_line: iOS · Android
   summary: Three heroes get one move each. Every enemy shows its next attack.
   tagline: Three heroes get one move each. Every enemy shows its next attack.
   description: Hold a move to see how the whole turn will play out before you commit. Try a one-turn challenge on a tiny board where every outcome is predictable.
   features: []
   platforms:
+  - name: iPhone & iPad
+    os: ios
+    downloads:
+    - kind: appstore
+      url: https://apps.apple.com/us/app/three-moves-left/id6851939506
   - name: Android
     os: android
     downloads:
@@ -292,6 +333,69 @@
   secondary:
   - label: Privacy policy
     url: /three-moves-left/privacy/
+
+- slug: clogworks
+  section: games
+  name: Clogworks
+  icon: /assets/icons/clogworks.png
+  icon_fit: full
+  category: Physics incremental
+  platform_line: iOS
+  summary: Drop brass marbles down a clogged pipe and watch every upgrade fill the screen.
+  tagline: Drop brass marbles down a clogged pipe and watch every upgrade fill the screen.
+  description: Break the crust, earn coins, and buy upgrades that visibly change the pipe until one marble becomes a screenful and the clog bursts.
+  features: []
+  platforms:
+  - name: iPhone & iPad
+    os: ios
+    downloads:
+    - kind: appstore
+      url: https://apps.apple.com/us/app/clogworks/id6851933560
+  secondary:
+  - label: Privacy policy
+    url: /clogworks/privacy/
+
+- slug: puddle-and-fin
+  section: games
+  name: Puddle & Fin
+  icon: /assets/icons/puddle-and-fin.png
+  icon_fit: full
+  category: Cozy fishing
+  platform_line: iOS
+  summary: One-thumb fishing where the catch fights back, then swims in your tank.
+  tagline: One-thumb fishing where the catch fights back, then swims in your tank.
+  description: Cast your line, fight each catch through the water with one thumb, and keep the ones you like in your own aquarium.
+  features: []
+  platforms:
+  - name: iPhone & iPad
+    os: ios
+    downloads:
+    - kind: appstore
+      url: https://apps.apple.com/us/app/puddle-fin/id6851940643
+  secondary:
+  - label: Privacy policy
+    url: /puddle-and-fin/privacy/
+
+- slug: tread-and-tumble
+  section: games
+  name: Tread & Tumble
+  icon: /assets/icons/tread-and-tumble.png
+  icon_fit: full
+  category: Physics toy
+  platform_line: iOS
+  summary: Launch a googly-eyed tractor tire down a giant slope and see how far it gets.
+  tagline: Launch a googly-eyed tractor tire down a giant slope and see how far it gets.
+  description: A one-joke physics toy with instant retries. Send a giant tractor tire rolling downhill through obstacles and try to beat your distance.
+  features: []
+  platforms:
+  - name: iPhone & iPad
+    os: ios
+    downloads:
+    - kind: appstore
+      url: https://apps.apple.com/us/app/tread-tumble/id6851916550
+  secondary:
+  - label: Privacy policy
+    url: /tread-and-tumble/privacy/
 
 - slug: van-canh
   section: games
