@@ -2,7 +2,7 @@
 layout: base
 ---
 {% assign app = site.data.apps | where: "slug", page.app | first %}
-<a class="crumb" href="/#{{ app.section }}"><span aria-hidden="true">←</span> All {% if app.section == "games" %}games{% else %}apps{% endif %}</a>
+<a class="crumb" href="https://tindrawer.com/#{{ app.section }}"><span aria-hidden="true">←</span> All {% if app.section == "games" %}games{% else %}apps{% endif %}</a>
 
 <section class="app-hero">
   <div class="app-icon {{ app.icon_fit }}"><img src="{{ app.icon }}" alt="{{ app.name }} app icon" width="144" height="144"></div>

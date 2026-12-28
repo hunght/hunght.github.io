@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.lang == 'vi' %}Trang đã chuyển{% else %}Page moved{% endif %}</title>
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="canonical" href="{{ page.destination | escape }}">
+  <noscript><meta http-equiv="refresh" content="0; url={{ page.destination | escape }}"></noscript>
+</head>
+<body>
+  <p>{% if page.lang == 'vi' %}Trang này đã chuyển tới{% else %}This page has moved to{% endif %}
+    <a id="destination" href="{{ page.destination | escape }}">{{ page.destination | escape }}</a>.</p>
+  <script>
+    const link = document.getElementById('destination');
+    const target = new URL(link.href);
+    target.search = location.search;
+    {% if page.localized %}
+    if (target.searchParams.get('lang') === 'vi') target.pathname = '/vi' + target.pathname;
+    {% endif %}
+    // A catalog entry or download section takes priority over the incoming fragment.
+    if (!target.hash) target.hash = location.hash;
+    {% if page.home %}
+    if (location.hash === '#writing') {
+      target.host = 'hunght.github.io';
+      target.pathname = '/writing/';
+    }
+    {% endif %}
+    link.href = target.href;
+    link.textContent = target.href;
+    location.replace(target.href);
+  </script>
+</body>
+</html>
