@@ -88,18 +88,18 @@
     - name: macOS
       os: mac
       downloads:
-        - { kind: file, label: "Apple Silicon (.dmg)", version: v1.0.294, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.294/itracksy-1.0.294-arm64.dmg", pattern: '^itracksy-\d[\d.]*-arm64\.dmg$' }
-        - { kind: file, label: "Intel Mac (.dmg)", version: v1.0.294, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.294/itracksy-1.0.294-x64.dmg", pattern: '^itracksy-\d[\d.]*-x64\.dmg$' }
+        - { kind: file, label: "Apple Silicon (.dmg)", version: v1.0.292, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.292/itracksy-1.0.292-arm64.dmg", pattern: '^itracksy-\d[\d.]*-arm64\.dmg$' }
+        - { kind: file, label: "Intel Mac (.dmg)", version: v1.0.292, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.292/itracksy-1.0.292-x64.dmg", pattern: '^itracksy-\d[\d.]*-x64\.dmg$' }
     - name: Windows
       os: windows
       downloads:
-        - { kind: file, label: "Installer (.exe)", version: v1.0.294, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.294/itracksy-1.0.294.Setup.exe", pattern: '^itracksy-\d[\d.]*\.Setup\.exe$' }
+        - { kind: file, label: "Installer (.exe)", version: v1.0.292, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.292/itracksy-1.0.292.Setup.exe", pattern: '^itracksy-\d[\d.]*\.Setup\.exe$' }
     - name: Linux
       os: linux
       downloads:
-        - { kind: file, label: "Debian / Ubuntu (.deb)", version: v1.0.294, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.294/itracksy_1.0.294_amd64.deb", pattern: '^itracksy_\d[\d.]*_amd64\.deb$' }
+        - { kind: file, label: "Debian / Ubuntu (.deb)", version: v1.0.292, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.292/itracksy_1.0.292_amd64.deb", pattern: '^itracksy_\d[\d.]*_amd64\.deb$' }
         - { kind: file, label: "Fedora / RPM (.rpm)", version: v1.0.292, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.292/itracksy-1.0.292-1.x86_64.rpm", pattern: '^itracksy-\d[\d.]*-\d+\.x86_64\.rpm$' }
-        - { kind: file, label: "Linux x64 archive (.zip)", version: v1.0.294, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.294/itracksy-linux-x64-1.0.294.zip", pattern: '^itracksy-linux-x64-\d[\d.]*\.zip$' }
+        - { kind: file, label: "Linux x64 archive (.zip)", version: v1.0.292, url: "https://github.com/itracksy/itracksy/releases/download/v1.0.292/itracksy-linux-x64-1.0.292.zip", pattern: '^itracksy-linux-x64-\d[\d.]*\.zip$' }
   secondary:
     - { label: Source code on GitHub, url: "https://github.com/itracksy/itracksy", github: true }
     - { label: Privacy policy, url: "https://itracksy.github.io/itracksy/privacy.html" }
